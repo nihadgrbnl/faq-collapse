@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Mulish", sans-serif;
+    margin: 0;
+    background-color: rgb(223, 223, 223);
+
+    h1 {
+        text-align: center;
+        margin: 50px 0 30px;
+    }
+
+    .faq_container {
+        max-width: 600px;
+        margin: 0 auto;
+
+        .faq {
+            background-color: transparent;
+            border: 1px solid #9fa4a8;
+            margin: 20px 0;
+            border-radius: 10px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s ease;
+            box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq_title {
+            margin: 20px 0px;
+            font-size: 20px;
+            max-width: 450px;
+        }
+
+        .faq_text {
+            margin: 20px 0px;
+            display: none;
+            /* font-weight: 700; */
+        }
+
+        .faq.active {
+            background-color: #ffffff;
+        }
+
+        .faq.active::before,
+        .faq.active::after {
+            content: '\f075';
+            font-family: 'Font Awesome 5 Free';
+            color: rgb(32, 182, 26);
+            font-size: 7rem;
+            position: absolute;
+            opacity: 0.2;
+            top: 20px;
+            left: 20px;
+            z-index: 0;
+        }
+
+        .faq.active::after {
+            top: -30px;
+            left: -10px;
+            transform: rotateY(180deg);
+            color: rgb(35, 99, 194);
+        }
+
+        .faq.active .faq_text {
+            display: block;
+        }
+
+        .faq_toggle {
+            background: transparent;
+            border: none;
+            font-size: 16px;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* position: absolute;
+            top: 30px;
+            right: 30px; */
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .faq_toggle:focus{
+            outline: none;
+        }
+
+        .faq_toggle .fa-times{
+            display: none;
+        }
+
+        .faq.active .faq_toggle .fa-times{
+            display: block;
+        }
+
+        .faq.active .faq_toggle .fa-chevron-down{
+            display: none;
+        }
+
+        .faq.active .faq_toggle{
+            background-color: #9fa4a8;
+            color: white;
+        }
+
+    }
+}
